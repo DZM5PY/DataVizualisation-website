@@ -1,0 +1,48 @@
+:root{--blue:#00267f;--ink:#1d2433;--mist:#eef1f8;--line:#c9d0e0;--red:#c8102e;--grey:#8a93a8;--q0:#eef1f8;--q1:#c5d0ea;--q2:#8fa3d6;--q3:#4a69b8;--q4:#00267f}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;line-height:1.6;color:var(--ink);background:#fff}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;line-height:1.2;margin:0 0 .5rem}
+header{background:var(--blue);color:#fff;padding:3rem 1.5rem 2.5rem}
+header>*{max-width:62rem;margin:0 auto}
+header h1{font-size:clamp(2rem,5vw,3.2rem)}
+.subtitle{margin-top:.75rem;font-size:1.1rem;color:#d7def2}
+nav{background:var(--mist);border-bottom:1px solid var(--line)}
+nav ul{display:flex;gap:1.5rem;list-style:none;margin:0 auto;padding:.75rem 1.5rem;max-width:62rem}
+a{color:var(--blue)}a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+main{max-width:62rem;margin:0 auto;padding:2rem 1.5rem}
+main p,main li{max-width:44rem}
+section{margin-bottom:3rem}
+figure{margin:2rem 0;padding:1.25rem;border:1px solid var(--line);border-radius:4px}
+figcaption{font-size:.95rem;margin-top:.75rem}
+figure h3{font-size:1.2rem}
+.legend{list-style:none;display:flex;gap:1.25rem;padding:0;margin:.25rem 0 .5rem;font-size:.9rem}
+.legend li:before{content:"";display:inline-block;width:.8rem;height:.8rem;margin-right:.4rem;vertical-align:-1px}
+.legend .k-total:before{background:var(--blue)}.legend .k-ransom:before{background:var(--red)}.legend .k-other:before{background:var(--grey)}
+.note{background:var(--mist);padding:.75rem 1rem;border-left:4px solid var(--blue)}
+footer{background:var(--mist);border-top:1px solid var(--line);padding:1.5rem;font-size:.9rem}
+footer p{max-width:62rem;margin:.25rem auto}
+svg{width:100%;height:auto;display:block}
+svg text{font-family:Arial,Helvetica,sans-serif;font-size:12px;fill:var(--ink)}
+svg .domain,svg .tick line{stroke:var(--line)}
+svg .tick text{font-size:12px}
+.bar{fill:var(--blue)}.bar-total{fill:var(--blue)}.bar-ransom{fill:var(--red)}.seg-ransom{fill:var(--red)}.seg-other{fill:var(--grey)}
+.q0{fill:var(--q0)}.q1{fill:var(--q1)}.q2{fill:var(--q2)}.q3{fill:var(--q3)}.q4{fill:var(--q4)}
+.cell-label{text-anchor:middle;font-size:11px}.cell-label.on-dark{fill:#fff}
+.value-label{font-size:11px}.seg-label{fill:#fff;text-anchor:middle;font-size:11px}
+.waffle-on{fill:var(--red)}.waffle-off{fill:var(--q1)}
+.big{font-family:Georgia,"Times New Roman",serif;font-size:34px;font-weight:700;fill:var(--red)}
+.axis-title{font-size:12px;fill:var(--grey)}
+footer a{color:var(--blue)}
+.bar-ref{fill:var(--grey)}.bar-focus{fill:var(--red)}.bar-large{fill:var(--blue)}.bar-small{fill:var(--q2)}
+.seg-int{fill:var(--red)}.seg-unint{fill:var(--blue)}.seg-oth{fill:var(--grey)}
+.dumb-line{stroke:var(--line);stroke-width:3}.dot-old{fill:var(--grey)}.dot-new{fill:var(--blue)}
+.legend .k-large:before{background:var(--blue)}.legend .k-small:before{background:var(--q2)}
+.legend .k-int:before{background:var(--red)}.legend .k-unint:before{background:var(--blue)}
+.legend .k-old:before{background:var(--grey)}.legend .k-new:before{background:var(--blue)}
+.legend .k-ref:before{background:var(--grey)}.legend .k-focus:before{background:var(--red)}
+.axis-label{text-anchor:end}
+
+/* Inline SVG charts are embedded in the HTML and need no external library. */
+.data-chart{display:block;width:100%;height:auto;overflow:visible;min-width:0}
+figure{overflow-x:auto}
+@media (max-width:640px){main{padding:1.25rem 1rem}figure{padding:.75rem;margin:1.25rem 0}.data-chart{min-width:540px}}

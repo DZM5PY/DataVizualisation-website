@@ -1,0 +1,31 @@
+subdomain,year,share,count
+Attacks on AI systems,2021,0.0,0
+Attacks on AI systems,2022,1.9,2
+Attacks on AI systems,2023,1.8,3
+Attacks on AI systems,2024,1.0,3
+Attacks on AI systems,2025,1.2,5
+Attacks on AI systems,2026,7.0,7
+Cyberattacks and weapons,2021,0.0,0
+Cyberattacks and weapons,2022,1.0,1
+Cyberattacks and weapons,2023,0.6,1
+Cyberattacks and weapons,2024,0.7,2
+Cyberattacks and weapons,2025,2.2,9
+Cyberattacks and weapons,2026,0.0,0
+Disinformation and surveillance,2021,3.8,3
+Disinformation and surveillance,2022,5.7,6
+Disinformation and surveillance,2023,12.4,21
+Disinformation and surveillance,2024,17.1,50
+Disinformation and surveillance,2025,9.3,38
+Disinformation and surveillance,2026,8.0,8
+Fraud and scams,2021,5.1,4
+Fraud and scams,2022,12.4,13
+Fraud and scams,2023,25.4,43
+Fraud and scams,2024,35.3,103
+Fraud and scams,2025,46.3,190
+Fraud and scams,2026,40.0,40
+Privacy compromise,2021,6.3,5
+Privacy compromise,2022,7.6,8
+Privacy compromise,2023,5.3,9
+Privacy compromise,2024,4.8,14
+Privacy compromise,2025,4.6,19
+Privacy compromise,2026,4.0,4
