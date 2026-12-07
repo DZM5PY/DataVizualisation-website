@@ -1,0 +1,6 @@
+Risk Domain,n,q1,median,q3,lower_whisker,upper_whisker
+Malicious Actors & Misuse,549,1.0,2.0,3.0,1.0,6.0
+"AI system safety, failures, and limitations",209,1.0,2.0,3.0,1.0,6.0
+Misinformation,190,1.0,2.0,3.0,1.0,6.0
+Discrimination and Toxicity,159,1.0,2.0,4.0,1.0,8.0
+Privacy & Security,84,1.0,2.0,4.0,1.0,6.0

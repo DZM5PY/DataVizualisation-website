@@ -1,3 +1,10 @@
+"""Prepare the AI-and-security data for the website (run: python prepare_ai_data.py).
+Inputs (folder raw/):
+  AIID_Excel_Export-20261123.xlsx  - AI Incident Database export, 23 Nov 2026
+  Businesses_using_ai_software_or_systems_for_ICT_security.csv - OECD chart data, % of enterprises
+  Online_privacy-management_practices_among_individuals.csv    - OECD chart data, % of individuals
+Outputs: CSV files in data/
+"""
 import pandas as pd
 
 # 1. Enterprises using AI for ICT security (header text takes 2 lines)

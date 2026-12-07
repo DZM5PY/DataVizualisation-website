@@ -46,3 +46,6 @@ footer a{color:var(--blue)}
 .data-chart{display:block;width:100%;height:auto;overflow:visible;min-width:0}
 figure{overflow-x:auto}
 @media (max-width:640px){main{padding:1.25rem 1rem}figure{padding:.75rem;margin:1.25rem 0}.data-chart{min-width:540px}}
+
+.data-chart-img{display:block;width:100%;height:auto;max-width:100%;margin:.5rem auto}
+figure img{background:#fff}
