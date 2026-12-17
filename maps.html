@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Maps | Mapping the Impact of AI through Data</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .map-frame{position:relative;background:#fff;border:1px solid #dce3eb;border-radius:12px;padding:1rem;margin:1.2rem 0 2rem;overflow:hidden}
+    #europe-map{width:100%;height:auto;display:block;min-height:320px}
+    .map-country{stroke:#fff;stroke-width:.8;vector-effect:non-scaling-stroke;cursor:help;transition:fill .12s ease}
+    .map-country:hover,.map-country:focus{stroke:#172b43;stroke-width:2;outline:none}
+    .map-legend{display:flex;flex-wrap:wrap;gap:.45rem 1rem;align-items:center;margin:.8rem 0;font-size:.9rem}
+    .legend-swatch{display:inline-block;width:1rem;height:.8rem;margin-right:.35rem;vertical-align:-1px;border:1px solid #8793a4}
+    .map-tooltip{position:fixed;z-index:20;display:none;max-width:280px;padding:.65rem .8rem;background:#172b43;color:white;border-radius:7px;font-size:.88rem;line-height:1.45;pointer-events:none;box-shadow:0 6px 20px #0002}
+    .map-tooltip.visible{display:block}
+    .map-status{padding:.75rem 1rem;background:#f4f7fa;border-left:4px solid #7895ad;margin:.8rem 0}
+    .map-table{width:100%;border-collapse:collapse;font-size:.92rem;margin:1rem 0}
+    .map-table th,.map-table td{padding:.55rem .65rem;text-align:left;border-bottom:1px solid #dce3eb}
+    .map-table th{background:#f4f7fa}
+    .map-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+    .map-table-wrap{overflow-x:auto}
+    @media(max-width:650px){.map-frame{padding:.4rem}#europe-map{min-height:240px}}
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Mapping AI and cybersecurity across Europe</h1>
+    <p class="subtitle">Where enterprises report using AI software or systems for ICT security</p>
+  </header>
+  <nav aria-label="Sections">
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="ai-security.html">Comparing categories</a></li>
+      <li><a href="time-distributions.html">Time and distributions</a></li>
+      <li><a href="maps.html" aria-current="page">Maps</a></li>
+    </ul>
+  </nav>
+  <main>
+    <section>
+      <h2>AI use for ICT security by country</h2>
+      <p>This map compares the share of enterprises using AI software or systems for information and communication technology (ICT) security. The figures are percentages of all enterprises with 10 or more employees, for 2025 or the latest available year in the OECD source.</p>
+      <p class="map-status"><strong>How to read the map:</strong> darker blue indicates a higher reported share. Countries shaded grey have no country-level value in this dataset. Select or point to a country to see its value. The map shows reported use of AI for ICT security; it does not measure overall cybersecurity quality or prove that AI use makes a country safer.</p>
+    </section>
+    <section>
+      <figure class="map-frame">
+        <h3>Share of enterprises using AI for ICT security (%)</h3>
+        <p class="chart-help">Hover over a country or use Tab to focus map regions. The projection is Equal Earth, centred on Europe.</p>
+        <div id="map-status" role="status" aria-live="polite">Loading map…</div>
+        <svg id="europe-map" viewBox="0 0 960 620" role="img" aria-label="Choropleth map of Europe showing the percentage of enterprises using AI software or systems for ICT security by country"></svg>
+        <div class="map-legend" aria-label="Map legend">
+          <span><i class="legend-swatch" style="background:#eff4fb"></i>0–2%</span>
+          <span><i class="legend-swatch" style="background:#c6d7eb"></i>2–4%</span>
+          <span><i class="legend-swatch" style="background:#8fb2d4"></i>4–6%</span>
+          <span><i class="legend-swatch" style="background:#4f83b5"></i>6–8%</span>
+          <span><i class="legend-swatch" style="background:#174a78"></i>8% or more</span>
+          <span><i class="legend-swatch" style="background:#d9dde3"></i>No data</span>
+        </div>
+        <figcaption>Country boundaries are used as geographic regions, and colour encodes one quantitative attribute. This is a choropleth map. The Equal Earth projection is an equal-area world projection; as with any projection, the transformation from the curved Earth to a flat map changes some spatial properties.</figcaption>
+      </figure>
+    </section>
+    <section>
+      <h2>What stands out?</h2>
+      <p>In this OECD extract, Denmark has the highest value among the European countries shown (9.42%), followed by Belgium (8.59%) and Slovenia (8.57%). Italy's value is 1.99%. These figures describe the share of enterprises reporting this specific use of AI, not the share of all businesses using AI for any purpose.</p>
+      <p>Differences may reflect enterprise size, sector composition, survey coverage and national reporting practices. A country without a value is not a country with zero use: it is simply not represented in this extract.</p>
+    </section>
+    <section>
+      <h2>Data and method</h2>
+      <p>Source: OECD, <em>Businesses using AI software or systems for ICT security</em>, 2025 or latest available data. The original source file is preserved in <code>raw/</code>; the cleaned country table used by the map is <code>data/ai-ict-security-by-country-2025.csv</code>.</p>
+      <p>The OECD source includes country observations as well as EU27 and OECD aggregates. The aggregates are excluded from the map because they do not correspond to individual geographic regions. The map focuses on Europe; countries outside Europe in the source are not included in the map view. The country table retains the large-enterprise and small-enterprise columns for further comparison.</p>
+      <p class="map-status"><strong>Limitation:</strong> the source label is “2025 or latest available data”, so observations may not all refer to exactly the same reference year. Missing countries are left uncoloured rather than estimated or filled with zero.</p>
+    </section>
+  </main>
+  <footer>
+    <p>Data Visualization course, Università di Genova. Prof. Annalisa Barla.</p>
+    <p>Repository: <a href="https://github.com/DZM5PY/DataVizualisation-website">github.com/DZM5PY/DataVizualisation-website</a></p>
+  </footer>
+  <div id="map-tooltip" class="map-tooltip" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
+  <script>
+  (async function(){
+    const status=document.getElementById('map-status');
+    const svg=d3.select('#europe-map');
+    const tip=document.getElementById('map-tooltip');
+    const colors=['#eff4fb','#c6d7eb','#8fb2d4','#4f83b5','#174a78'];
+    const color=d3.scaleThreshold().domain([2,4,6,8]).range(colors);
+    const aliases={
+      'Slovak Republic':'Slovakia','Korea':'South Korea','Türkiye':'Turkey',
+      'Czechia':'Czechia','The Netherlands':'Netherlands','Macedonia':'North Macedonia'
+    };
+    function norm(s){return (aliases[s]||s).toLowerCase().replace(/\s+/g,' ').trim();}
+    function show(text,x,y){tip.textContent=text;tip.classList.add('visible');const r=tip.getBoundingClientRect();let left=x+14,top=y+14;if(left+r.width>innerWidth-12)left=x-r.width-14;if(top+r.height>innerHeight-12)top=y-r.height-14;tip.style.left=Math.max(12,left)+'px';tip.style.top=Math.max(12,top)+'px';}
+    try{
+      const [rows,world]=await Promise.all([
+        d3.csv('data/ai-ict-security-by-country-2025.csv',d=>({country:d.country,value:+d.all_enterprises_pct,large:+d.large_enterprises_pct,small:+d.small_enterprises_pct})),
+        d3.json('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json')
+      ]);
+      const values=new Map(rows.map(d=>[norm(d.country),d]));
+      const all=topojson.feature(world,world.objects.countries).features;
+      const europe=all.filter(f=>{const c=d3.geoCentroid(f);return c[0]>-32&&c[0]<46&&c[1]>32&&c[1]<73;});
+      const collection={type:'FeatureCollection',features:europe};
+      const projection=d3.geoEqualEarth().rotate([-15,0,0]).fitExtent([[20,18],[940,585]],collection);
+      const path=d3.geoPath(projection);
+      svg.selectAll('path').data(europe).join('path')
+        .attr('class','map-country').attr('d',path)
+        .attr('fill',d=>{const v=values.get(norm(d.properties.name));return v?color(v.value):'#d9dde3';})
+        .attr('tabindex',0).attr('role','img')
+        .attr('aria-label',d=>{const v=values.get(norm(d.properties.name));return v?`${d.properties.name}: ${v.value.toFixed(2)} percent of enterprises`:`${d.properties.name}: no data in this extract`;})
+        .on('pointerenter pointermove',function(event,d){const v=values.get(norm(d.properties.name));const label=v?`${d.properties.name}\nAll enterprises: ${v.value.toFixed(2)}%\nLarge enterprises: ${v.large.toFixed(2)}%\nSmall enterprises: ${v.small.toFixed(2)}%`:`${d.properties.name}\nNo country-level value in this OECD extract`;show(label,event.clientX,event.clientY);})
+        .on('pointerleave',()=>tip.classList.remove('visible'))
+        .on('focus',function(event,d){const v=values.get(norm(d.properties.name));const r=this.getBoundingClientRect();show(v?`${d.properties.name}: ${v.value.toFixed(2)}% of enterprises (large: ${v.large.toFixed(2)}%; small: ${v.small.toFixed(2)}%)`:`${d.properties.name}: no data in this extract`,r.left+r.width/2,r.top+r.height/2);})
+        .on('blur',()=>tip.classList.remove('visible'));
+      status.textContent=`Map loaded. ${rows.length} country observations are available in the source table; the map displays the European subset.`;
+    }catch(error){status.textContent='The map could not be loaded. Check your internet connection and reload the page; the source data table is still included in the data folder.';console.error(error);}
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')tip.classList.remove('visible');});
+  })();
+  </script>
+</body>
+</html>
